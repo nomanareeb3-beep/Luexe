@@ -1,0 +1,1501 @@
+
+raw
+Fitcheck studio · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fitcheck Studio — The premium fitness and lifestyle media brand helping you upgrade your physique and elevate your lifestyle.">
+<title>Fitcheck Studio | Upgrade Your Physique. Elevate Your Lifestyle.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050507;
+    --deep: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --neon: #c8ff00;
+    --neon2: #00ffe0;
+    --amber: #ff9500;
+    --white: #f5f5f7;
+    --muted: #8a8a9a;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+  [data-theme="light"] {
+    --black: #f0f0f5;
+    --deep: #e8e8ef;
+    --surface: #ffffff;
+    --card: #f5f5fa;
+    --border: rgba(0,0,0,0.08);
+    --white: #0a0a0f;
+    --muted: #5a5a6a;
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+ 
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--neon); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-follower {
+    position: fixed; width: 40px; height: 40px;
+    border: 1px solid rgba(200,255,0,0.4); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  }
+  a, button { cursor: none; }
+ 
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+ 
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    z-index: 10000; width: 0%; transition: width 0.1s;
+  }
+ 
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    background: rgba(5,5,7,0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(5,5,7,0.95);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span {
+    color: var(--neon);
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--neon);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-right {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .nav-search {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.1rem; padding: 8px; transition: color 0.2s;
+  }
+  .nav-search:hover { color: var(--neon); }
+  .theme-toggle {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--white); border-radius: 20px;
+    padding: 6px 14px; font-size: 0.78rem;
+    font-family: var(--font-body); font-weight: 500;
+    letter-spacing: 0.5px; transition: all 0.3s;
+  }
+  .theme-toggle:hover {
+    border-color: var(--neon); color: var(--neon);
+  }
+  .nav-cta {
+    background: var(--neon); color: #000;
+    border: none; border-radius: 4px;
+    padding: 8px 20px; font-size: 0.78rem;
+    font-family: var(--font-body); font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--neon2); transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(200,255,0,0.3);
+  }
+ 
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+    padding-top: 70px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(200,255,0,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(0,255,224,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #050507 0%, #0a0a0f 100%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-left {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 5% 80px 7%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(200,255,0,0.08);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--neon); margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--neon); animation: pulse 1.5s infinite;
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    line-height: 0.92; letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-headline .accent { color: var(--neon); }
+  .hero-headline .italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8em;
+    color: var(--muted);
+    display: block;
+    margin-top: 8px;
+  }
+  .hero-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.7;
+    max-width: 460px; margin: 28px 0 40px;
+    font-weight: 300; letter-spacing: 0.2px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--neon); color: #000;
+    border: none; border-radius: 4px;
+    padding: 14px 32px; font-size: 0.85rem;
+    font-family: var(--font-body); font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(200,255,0,0.35);
+  }
+  .btn-ghost {
+    color: var(--white); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s; opacity: 0.7;
+  }
+  .btn-ghost:hover { opacity: 1; gap: 14px; }
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 56px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem; color: var(--white);
+    letter-spacing: 1px; line-height: 1;
+  }
+  .stat-num span { color: var(--neon); }
+  .stat-label {
+    font-size: 0.72rem; color: var(--muted);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-top: 4px;
+  }
+ 
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 7% 80px 5%;
+    gap: 20px;
+  }
+  .featured-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s, border-color 0.3s;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .featured-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,255,0,0.3);
+  }
+  .featured-img {
+    width: 100%; height: 200px; object-fit: cover;
+    background: linear-gradient(135deg, #1a1a25 0%, #0d1520 50%, #1a0d0d 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .featured-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+  }
+  .featured-img-emoji { z-index: 1; }
+  .featured-body { padding: 20px; }
+  .post-tag {
+    display: inline-block; padding: 4px 10px;
+    background: rgba(200,255,0,0.1);
+    border: 1px solid rgba(200,255,0,0.25);
+    border-radius: 3px; font-size: 0.65rem;
+    color: var(--neon); letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .post-tag.blue {
+    background: rgba(0,255,224,0.08);
+    border-color: rgba(0,255,224,0.2);
+    color: var(--neon2);
+  }
+  .post-tag.amber {
+    background: rgba(255,149,0,0.08);
+    border-color: rgba(255,149,0,0.2);
+    color: var(--amber);
+  }
+  .featured-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem; font-weight: 700;
+    line-height: 1.4; color: var(--white); margin-bottom: 12px;
+  }
+  .post-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .post-meta-sep { opacity: 0.3; }
+  .trending-list {
+    background: rgba(200,255,0,0.03);
+    border: 1px solid rgba(200,255,0,0.1);
+    border-radius: 12px; padding: 20px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .trending-header {
+    font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--neon);
+    font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .trending-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .trending-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .trending-item:hover { padding-left: 6px; }
+  .trending-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem; color: var(--border);
+    min-width: 30px; line-height: 1;
+  }
+  .trending-item:hover .trending-num { color: var(--neon); }
+  .trending-text { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .trending-item:hover .trending-text { color: var(--white); }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* SECTIONS COMMON */
+  section { padding: 100px 7%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--neon);
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--neon);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 1px; line-height: 1;
+    color: var(--white);
+  }
+  .section-title span { color: var(--neon); }
+  .section-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 56px;
+  }
+  .view-all {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .view-all:hover { color: var(--neon); gap: 14px; }
+ 
+  /* FEATURED POSTS */
+  .featured-posts { background: var(--deep); }
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 24px;
+  }
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.4s;
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
+  }
+  .post-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200,255,0,0.25);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  }
+  .post-card.large { grid-row: span 2; }
+  .post-thumb {
+    width: 100%; aspect-ratio: 16/10;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .post-card.large .post-thumb { aspect-ratio: 4/3; font-size: 5rem; }
+  .thumb-bg-1 { background: linear-gradient(135deg, #0d1a0d, #1a2d0a, #0a1a05); }
+  .thumb-bg-2 { background: linear-gradient(135deg, #1a0d0d, #2d1a0a, #1a0505); }
+  .thumb-bg-3 { background: linear-gradient(135deg, #0d0d1a, #1a0d2d, #05051a); }
+  .thumb-bg-4 { background: linear-gradient(135deg, #1a1a0d, #2d2a0a, #1a1505); }
+  .thumb-bg-5 { background: linear-gradient(135deg, #0d1a1a, #0a2d2a, #051a1a); }
+  .post-thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.6) 100%);
+  }
+  .post-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .post-card.large .post-info { padding: 28px; }
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: 1rem; font-weight: 700;
+    line-height: 1.45; color: var(--white);
+    margin: 10px 0 14px;
+    transition: color 0.2s;
+  }
+  .post-card.large .post-title { font-size: 1.5rem; }
+  .post-card:hover .post-title { color: var(--neon); }
+  .post-excerpt {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.6;
+    flex: 1; display: none;
+  }
+  .post-card.large .post-excerpt { display: block; }
+  .post-footer {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-top: 16px;
+  }
+  .author-row { display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .author-name { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+  .read-time {
+    font-size: 0.7rem; color: var(--muted);
+    display: flex; align-items: center; gap: 5px;
+  }
+ 
+  /* CATEGORIES */
+  .categories-section { background: var(--black); }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 20px;
+    text-align: center; text-decoration: none; color: inherit;
+    transition: all 0.35s;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+  }
+  .cat-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--neon); transform: scaleX(0);
+    transition: transform 0.35s;
+  }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,255,0,0.2);
+    background: rgba(200,255,0,0.03);
+  }
+  .cat-icon {
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.3s;
+  }
+  .cat-card:hover .cat-icon {
+    background: rgba(200,255,0,0.1);
+    border-color: rgba(200,255,0,0.3);
+  }
+  .cat-name {
+    font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.5px; color: var(--white);
+  }
+  .cat-count { font-size: 0.68rem; color: var(--muted); }
+ 
+  /* TRENDING */
+  .trending-section { background: var(--surface); }
+  .trending-tabs {
+    display: flex; gap: 4px;
+    background: var(--deep); border-radius: 8px;
+    padding: 4px; width: fit-content; margin-bottom: 48px;
+  }
+  .tab-btn {
+    background: none; border: none;
+    color: var(--muted); font-family: var(--font-body);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.5px; padding: 8px 20px;
+    border-radius: 6px; transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--neon); color: #000; font-weight: 700;
+  }
+  .tab-btn:hover:not(.active) { color: var(--white); background: var(--card); }
+  .trending-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; align-items: start;
+  }
+  .trend-list { display: flex; flex-direction: column; gap: 0; }
+  .trend-item {
+    display: flex; gap: 20px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+    transition: all 0.3s; align-items: flex-start;
+  }
+  .trend-item:hover { padding-left: 8px; }
+  .trend-rank {
+    font-family: var(--font-display);
+    font-size: 2.5rem; color: var(--border);
+    line-height: 1; min-width: 40px;
+    transition: color 0.3s;
+  }
+  .trend-item:hover .trend-rank { color: var(--neon); }
+  .trend-content { flex: 1; }
+  .trend-title {
+    font-family: var(--font-serif);
+    font-size: 1rem; font-weight: 700; line-height: 1.4;
+    color: var(--white); margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  .trend-item:hover .trend-title { color: var(--neon); }
+  .trend-meta { display: flex; gap: 12px; }
+  .editor-picks { display: flex; flex-direction: column; gap: 16px; }
+  .pick-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    display: flex; align-items: center;
+    text-decoration: none; color: inherit;
+    transition: all 0.3s;
+  }
+  .pick-card:hover {
+    border-color: rgba(200,255,0,0.25);
+    transform: translateX(6px);
+  }
+  .pick-thumb {
+    width: 90px; height: 80px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+  }
+  .pick-info { padding: 14px 16px; flex: 1; }
+  .pick-label {
+    font-size: 0.6rem; color: var(--amber);
+    letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 6px;
+  }
+  .pick-title {
+    font-size: 0.85rem; font-weight: 600;
+    line-height: 1.35; color: var(--white);
+  }
+ 
+  /* NEWSLETTER */
+  .newsletter-section {
+    background: var(--black);
+    position: relative; overflow: hidden;
+  }
+  .newsletter-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(200,255,0,0.08) 0%, transparent 60%);
+  }
+  .newsletter-container {
+    position: relative; z-index: 2;
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .newsletter-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(200,255,0,0.3);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--neon);
+    font-weight: 600; margin-bottom: 28px;
+  }
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 0.95; letter-spacing: 1px;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .newsletter-title .highlight { color: var(--neon); }
+  .newsletter-sub {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.7; margin-bottom: 40px;
+  }
+  .newsletter-form {
+    display: flex; gap: 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; overflow: hidden;
+    backdrop-filter: blur(20px);
+    max-width: 500px; margin: 0 auto 20px;
+    transition: border-color 0.3s;
+  }
+  .newsletter-form:focus-within {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 3px rgba(200,255,0,0.1);
+  }
+  .newsletter-input {
+    flex: 1; background: none; border: none;
+    color: var(--white); padding: 16px 20px;
+    font-family: var(--font-body); font-size: 0.9rem;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: var(--muted); }
+  .newsletter-btn {
+    background: var(--neon); color: #000;
+    border: none; padding: 16px 24px;
+    font-family: var(--font-body); font-size: 0.8rem;
+    font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; white-space: nowrap;
+    transition: all 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--neon2); }
+  .newsletter-trust {
+    font-size: 0.72rem; color: var(--muted);
+    display: flex; align-items: center;
+    justify-content: center; gap: 20px;
+  }
+  .trust-item { display: flex; align-items: center; gap: 6px; }
+  .trust-item::before { content: '✓'; color: var(--neon); font-size: 0.7rem; }
+ 
+  /* ABOUT */
+  .about-section { background: var(--deep); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-big-text {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 12vw, 14rem);
+    line-height: 0.85; color: var(--border);
+    letter-spacing: 2px; user-select: none;
+    position: absolute; top: -20px; left: -20px;
+    z-index: 0;
+  }
+  .about-card-main {
+    position: relative; z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px;
+    margin-left: 40px;
+  }
+  .about-icon { font-size: 3rem; margin-bottom: 20px; }
+  .about-quote {
+    font-family: var(--font-serif);
+    font-size: 1.5rem; font-style: italic;
+    color: var(--white); line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .about-quote span { color: var(--neon); font-style: normal; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .pill {
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 5px 14px; font-size: 0.72rem;
+    color: var(--muted); font-weight: 500;
+    transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--neon); color: var(--neon); }
+  .about-content {}
+  .about-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 1px; line-height: 1;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .about-title .accent { color: var(--neon); }
+  .about-text {
+    font-size: 0.95rem; color: var(--muted);
+    line-height: 1.85; margin-bottom: 24px;
+  }
+  .about-values { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .value-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .value-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(200,255,0,0.08);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .value-text {}
+  .value-title {
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .value-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+ 
+  /* FOOTER */
+  footer {
+    background: #020204;
+    border-top: 1px solid var(--border);
+    padding: 80px 7% 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem; letter-spacing: 2px;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--neon); }
+  .footer-desc {
+    font-size: 0.82rem; color: var(--muted);
+    line-height: 1.7; max-width: 280px; margin-bottom: 24px;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 38px; height: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-link:hover {
+    background: rgba(200,255,0,0.1);
+    border-color: var(--neon);
+    transform: translateY(-3px);
+  }
+  .footer-col {}
+  .footer-col-title {
+    font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--white);
+    font-weight: 600; margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.82rem; transition: color 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-links a:hover { color: var(--neon); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px; border-top: 1px solid var(--border);
+    font-size: 0.75rem; color: var(--muted);
+  }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a {
+    text-decoration: none; color: var(--muted);
+    transition: color 0.2s;
+  }
+  .footer-bottom-links a:hover { color: var(--neon); }
+ 
+  /* FLOATING SUBSCRIBE */
+  .float-subscribe {
+    position: fixed; bottom: 32px; right: 32px;
+    background: var(--neon); color: #000;
+    border: none; border-radius: 50px;
+    padding: 14px 24px; font-family: var(--font-body);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(200,255,0,0.4);
+    z-index: 900; transition: all 0.3s;
+    display: flex; align-items: center; gap: 8px;
+    transform: translateY(100px); opacity: 0;
+  }
+  .float-subscribe.visible {
+    transform: translateY(0); opacity: 1;
+  }
+  .float-subscribe:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 16px 40px rgba(200,255,0,0.5);
+  }
+ 
+  /* SEARCH OVERLAY */
+  .search-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(5,5,7,0.97);
+    backdrop-filter: blur(20px);
+    display: flex; align-items: flex-start;
+    justify-content: center; padding-top: 20vh;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .search-overlay.open { opacity: 1; pointer-events: all; }
+  .search-box {
+    width: 100%; max-width: 700px; padding: 0 24px;
+  }
+  .search-input-wrap {
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 2px solid var(--neon);
+    padding-bottom: 16px; margin-bottom: 24px;
+  }
+  .search-icon { font-size: 1.4rem; color: var(--neon); }
+  .search-main-input {
+    flex: 1; background: none; border: none;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--white); outline: none;
+    letter-spacing: 1px;
+  }
+  .search-close {
+    background: none; border: none;
+    color: var(--muted); font-size: 1.4rem;
+    transition: color 0.2s;
+  }
+  .search-close:hover { color: var(--white); }
+  .search-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-tag {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 0.78rem; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .search-tag:hover { border-color: var(--neon); color: var(--neon); }
+ 
+  /* DIVIDER */
+  .neon-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    border-radius: 2px; margin: 16px 0 0;
+  }
+ 
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .posts-grid { grid-template-columns: 1fr 1fr; }
+    .post-card.large { grid-column: span 2; }
+    .categories-grid { grid-template-columns: repeat(5, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 70px 5%; }
+    .nav-links { display: none; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .post-card.large { grid-column: span 1; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .trending-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-big-text { font-size: 6rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .float-subscribe { bottom: 20px; right: 20px; padding: 12px 18px; }
+    .hero-stats { gap: 24px; }
+  }
+ 
+  /* ANIMATIONS ON SCROLL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+ 
+<div id="progress-bar"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+ 
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-main-input" placeholder="Search articles..." id="searchInput">
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-tags">
+      <span class="search-tag">💪 Muscle Gain</span>
+      <span class="search-tag">🔥 Fat Loss</span>
+      <span class="search-tag">🥗 Nutrition</span>
+      <span class="search-tag">👕 Fashion</span>
+      <span class="search-tag">🧠 Mindset</span>
+      <span class="search-tag">💊 Supplements</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><div class="logo-dot"></div>FITCHECK <span>STUDIO</span></a>
+  <ul class="nav-links">
+    <li><a href="#posts">Articles</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#trending">Trending</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#newsletter">Subscribe</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-search" onclick="openSearch()" aria-label="Search">⌕</button>
+    <button class="theme-toggle" onclick="toggleTheme()">◑ Theme</button>
+    <button class="nav-cta">Subscribe Free</button>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Premium Fitness Media</div>
+    <h1 class="hero-headline">
+      UPGRADE YOUR<br>
+      <span class="accent">PHYSIQUE.</span>
+      <span class="italic">Elevate your lifestyle.</span>
+    </h1>
+    <p class="hero-sub">Elite training breakdowns, precision nutrition, style guides, and the mindset frameworks that actually transform bodies — and lives.</p>
+    <div class="hero-actions">
+      <a href="#posts" class="btn-primary">Start Reading →</a>
+      <a href="#categories" class="btn-ghost">Browse Categories →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">48<span>K</span></div>
+        <div class="stat-label">Monthly Readers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">320<span>+</span></div>
+        <div class="stat-label">Articles Published</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12<span>K</span></div>
+        <div class="stat-label">Newsletter Subs</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <a href="#" class="featured-card" style="text-decoration:none; color:inherit;">
+      <div class="featured-img thumb-bg-1">
+        <span class="featured-img-emoji">🏋️</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="featured-body">
+        <span class="post-tag">Featured</span>
+        <div class="featured-title">The Ultimate Guide to Building a Lean, Athletic Physique in 12 Weeks</div>
+        <div class="post-meta">
+          <span>Marcus Reid</span>
+          <span class="post-meta-sep">·</span>
+          <span>9 min read</span>
+          <span class="post-meta-sep">·</span>
+          <span>Fitness</span>
+        </div>
+      </div>
+    </a>
+    <div class="trending-list">
+      <div class="trending-header">🔥 Trending Now</div>
+      <div class="trending-item">
+        <div class="trending-num">01</div>
+        <div class="trending-text">The 5 Supplements Actually Worth Your Money in 2025</div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-num">02</div>
+        <div class="trending-text">How to Dress Like a Fitness Model on a Budget</div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-num">03</div>
+        <div class="trending-text">High-Protein Meal Prep for the Entire Week</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FEATURED POSTS -->
+<section class="featured-posts" id="posts">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Latest Content</div>
+      <h2 class="section-title">Featured <span>Articles</span></h2>
+      <div class="neon-divider"></div>
+    </div>
+    <a href="#" class="view-all">All Articles →</a>
+  </div>
+  <div class="posts-grid">
+    <a href="#" class="post-card large reveal">
+      <div class="post-thumb thumb-bg-1" style="aspect-ratio:4/3;">
+        <span style="font-size:5rem; z-index:1;">💪</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="post-info">
+        <span class="post-tag">Bodybuilding</span>
+        <div class="post-title">Science-Backed Hypertrophy: How to Build Maximum Muscle With Minimum Wasted Time</div>
+        <div class="post-excerpt">We break down the latest research on training frequency, volume, and intensity — and tell you exactly what to do with it in the gym.</div>
+        <div class="post-footer">
+          <div class="author-row">
+            <div class="author-avatar">MR</div>
+            <span class="author-name">Marcus Reid</span>
+          </div>
+          <span class="read-time">⏱ 11 min</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="post-card reveal reveal-delay-1">
+      <div class="post-thumb thumb-bg-2">
+        <span style="font-size:3rem; z-index:1;">🥗</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="post-info">
+        <span class="post-tag blue">Nutrition</span>
+        <div class="post-title">The Cutting Diet: Lose Fat Without Losing Your Gains</div>
+        <div class="post-footer">
+          <div class="author-row">
+            <div class="author-avatar">JK</div>
+            <span class="author-name">Jess Kim</span>
+          </div>
+          <span class="read-time">⏱ 8 min</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="post-card reveal reveal-delay-2">
+      <div class="post-thumb thumb-bg-3">
+        <span style="font-size:3rem; z-index:1;">👕</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="post-info">
+        <span class="post-tag amber">Fashion</span>
+        <div class="post-title">10 Gym Outfits That Actually Look Good Outside the Gym</div>
+        <div class="post-footer">
+          <div class="author-row">
+            <div class="author-avatar">TW</div>
+            <span class="author-name">Tyler Wren</span>
+          </div>
+          <span class="read-time">⏱ 5 min</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="post-card reveal reveal-delay-1">
+      <div class="post-thumb thumb-bg-4">
+        <span style="font-size:3rem; z-index:1;">🧠</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="post-info">
+        <span class="post-tag">Self Improvement</span>
+        <div class="post-title">The 6AM Routine That Elite Athletes Swear By</div>
+        <div class="post-footer">
+          <div class="author-row">
+            <div class="author-avatar">AL</div>
+            <span class="author-name">Alex Lane</span>
+          </div>
+          <span class="read-time">⏱ 6 min</span>
+        </div>
+      </div>
+    </a>
+    <a href="#" class="post-card reveal reveal-delay-2">
+      <div class="post-thumb thumb-bg-5">
+        <span style="font-size:3rem; z-index:1;">🔥</span>
+        <div class="post-thumb-overlay"></div>
+      </div>
+      <div class="post-info">
+        <span class="post-tag blue">Weight Loss</span>
+        <div class="post-title">HIIT vs Steady-State Cardio: Which One Should You Be Doing?</div>
+        <div class="post-footer">
+          <div class="author-row">
+            <div class="author-avatar">MR</div>
+            <span class="author-name">Marcus Reid</span>
+          </div>
+          <span class="read-time">⏱ 7 min</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+ 
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Explore</div>
+      <h2 class="section-title">Browse <span>Categories</span></h2>
+      <div class="neon-divider"></div>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🏋️</div>
+      <div class="cat-name">Fitness</div>
+      <div class="cat-count">64 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-1">
+      <div class="cat-icon">💪</div>
+      <div class="cat-name">Bodybuilding</div>
+      <div class="cat-count">48 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-2">
+      <div class="cat-icon">🥗</div>
+      <div class="cat-name">Nutrition</div>
+      <div class="cat-count">52 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-3">
+      <div class="cat-icon">👕</div>
+      <div class="cat-name">Fashion</div>
+      <div class="cat-count">31 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-4">
+      <div class="cat-icon">✨</div>
+      <div class="cat-name">Lifestyle</div>
+      <div class="cat-count">40 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🧠</div>
+      <div class="cat-name">Self Improvement</div>
+      <div class="cat-count">29 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-1">
+      <div class="cat-icon">📋</div>
+      <div class="cat-name">Workout Plans</div>
+      <div class="cat-count">22 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-2">
+      <div class="cat-icon">💊</div>
+      <div class="cat-name">Supplements</div>
+      <div class="cat-count">18 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-3">
+      <div class="cat-icon">🔥</div>
+      <div class="cat-name">Weight Loss</div>
+      <div class="cat-count">35 articles</div>
+    </a>
+    <a href="#" class="cat-card reveal reveal-delay-4">
+      <div class="cat-icon">🏆</div>
+      <div class="cat-name">Muscle Gain</div>
+      <div class="cat-count">44 articles</div>
+    </a>
+  </div>
+</section>
+ 
+<!-- TRENDING -->
+<section class="trending-section" id="trending">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">What's Hot</div>
+      <h2 class="section-title">Trending <span>Now</span></h2>
+      <div class="neon-divider"></div>
+    </div>
+    <a href="#" class="view-all">See All →</a>
+  </div>
+  <div class="trending-tabs reveal">
+    <button class="tab-btn active">Most Viewed</button>
+    <button class="tab-btn">Viral Topics</button>
+    <button class="tab-btn">Editor Picks</button>
+    <button class="tab-btn">Transformations</button>
+  </div>
+  <div class="trending-grid">
+    <div class="trend-list">
+      <a href="#" class="trend-item">
+        <div class="trend-rank">01</div>
+        <div class="trend-content">
+          <div class="trend-title">The Real Reason You're Not Growing: Training Age vs. Actual Progress</div>
+          <div class="trend-meta">
+            <span class="post-tag" style="margin:0;">Bodybuilding</span>
+            <span class="read-time" style="font-size:0.7rem; color:var(--muted);">⏱ 10 min</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="trend-item">
+        <div class="trend-rank">02</div>
+        <div class="trend-content">
+          <div class="trend-title">Creatine, Caffeine, Protein: The Only Three Supplements You Actually Need</div>
+          <div class="trend-meta">
+            <span class="post-tag blue" style="margin:0;">Supplements</span>
+            <span class="read-time" style="font-size:0.7rem; color:var(--muted);">⏱ 7 min</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="trend-item">
+        <div class="trend-rank">03</div>
+        <div class="trend-content">
+          <div class="trend-title">How to Eat 200g of Protein a Day Without Losing Your Mind</div>
+          <div class="trend-meta">
+            <span class="post-tag blue" style="margin:0;">Nutrition</span>
+            <span class="read-time" style="font-size:0.7rem; color:var(--muted);">⏱ 8 min</span>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="trend-item">
+        <div class="trend-rank">04</div>
+        <div class="trend-content">
+          <div class="trend-title">The Athlete Aesthetic: How to Build the Look Without Going Pro</div>
+          <div class="trend-meta">
+            <span class="post-tag amber" style="margin:0;">Lifestyle</span>
+            <span class="read-time" style="font-size:0.7rem; color:var(--muted);">⏱ 6 min</span>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="editor-picks">
+      <a href="#" class="pick-card">
+        <div class="pick-thumb thumb-bg-1">🏆</div>
+        <div class="pick-info">
+          <div class="pick-label">⭐ Editor's Pick</div>
+          <div class="pick-title">From Skinny to Strong: A 6-Month Transformation Blueprint</div>
+        </div>
+      </a>
+      <a href="#" class="pick-card">
+        <div class="pick-thumb thumb-bg-2">🔥</div>
+        <div class="pick-info">
+          <div class="pick-label">⭐ Editor's Pick</div>
+          <div class="pick-title">The Ultimate Push-Pull-Legs Program for Natural Athletes</div>
+        </div>
+      </a>
+      <a href="#" class="pick-card">
+        <div class="pick-thumb thumb-bg-3">🧬</div>
+        <div class="pick-info">
+          <div class="pick-label">⭐ Editor's Pick</div>
+          <div class="pick-title">Sleep, Stress, and Gains: The Recovery Triangle Nobody Talks About</div>
+        </div>
+      </a>
+      <a href="#" class="pick-card">
+        <div class="pick-thumb thumb-bg-4">📸</div>
+        <div class="pick-info">
+          <div class="pick-label">🔥 Viral</div>
+          <div class="pick-title">Before & After: 12 Transformations That Prove the Method Works</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+ 
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-bg"></div>
+  <div class="newsletter-container">
+    <div class="newsletter-badge reveal">✉ Free Weekly Newsletter</div>
+    <h2 class="newsletter-title reveal">
+      LEVEL UP<br><span class="highlight">EVERY WEEK</span>
+    </h2>
+    <p class="newsletter-sub reveal">Join 12,000+ people who get our best fitness strategies, style tips, and lifestyle frameworks delivered straight to their inbox — every Sunday morning.</p>
+    <div class="newsletter-form reveal">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address...">
+      <button class="newsletter-btn">Subscribe →</button>
+    </div>
+    <div class="newsletter-trust reveal">
+      <span class="trust-item">No spam, ever</span>
+      <span class="trust-item">Unsubscribe anytime</span>
+      <span class="trust-item">Weekly drops only</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-big-text">FC</div>
+      <div class="about-card-main">
+        <div class="about-icon">🏋️‍♂️</div>
+        <div class="about-quote">"We believe the best version of yourself lives at the intersection of <span>strength</span>, style, and self-discipline."</div>
+        <p style="font-size:0.82rem; color:var(--muted); line-height:1.6;">— Fitcheck Studio Editorial Team</p>
+        <div class="about-pills">
+          <span class="pill">Physique</span>
+          <span class="pill">Fashion</span>
+          <span class="pill">Nutrition</span>
+          <span class="pill">Mindset</span>
+          <span class="pill">Performance</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal reveal-delay-2">
+      <div class="section-label">Our Story</div>
+      <h2 class="about-title">WHAT IS<br><span class="accent">FITCHECK</span><br>STUDIO?</h2>
+      <div class="neon-divider" style="margin-bottom:28px;"></div>
+      <p class="about-text">Fitcheck Studio was built for the modern individual who doesn't separate how they train from how they live. We're not just a fitness blog — we're a lifestyle media brand dedicated to helping you build your best physique, dress with confidence, and think like a champion.</p>
+      <p class="about-text">Every article we publish is researched, tested, and written by people who actually walk the walk. No fluff. No generic advice. Just actionable content that moves the needle.</p>
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon">💪</div>
+          <div class="value-text">
+            <div class="value-title">Evidence-Based Training</div>
+            <div class="value-desc">Every workout guide is rooted in sport science and real-world results.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🧠</div>
+          <div class="value-text">
+            <div class="value-title">Holistic Lifestyle Focus</div>
+            <div class="value-desc">We cover the full picture — from nutrition to confidence to style.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🎯</div>
+          <div class="value-text">
+            <div class="value-title">Built for Real People</div>
+            <div class="value-desc">Content designed for people with jobs, lives, and real schedules.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">FITCHECK <span>STUDIO</span></div>
+      <p class="footer-desc">The premium fitness and lifestyle media brand for people who take their physique, style, and mindset seriously.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶</a>
+        <a href="#" class="social-link" aria-label="TikTok">♪</a>
+        <a href="#" class="social-link" aria-label="Pinterest">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">→ Latest Articles</a></li>
+        <li><a href="#">→ Trending Now</a></li>
+        <li><a href="#">→ Editor's Picks</a></li>
+        <li><a href="#">→ About Us</a></li>
+        <li><a href="#">→ Contact</a></li>
+        <li><a href="#">→ Write for Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Categories</div>
+      <ul class="footer-links">
+        <li><a href="#">→ Fitness</a></li>
+        <li><a href="#">→ Bodybuilding</a></li>
+        <li><a href="#">→ Nutrition</a></li>
+        <li><a href="#">→ Fashion</a></li>
+        <li><a href="#">→ Lifestyle</a></li>
+        <li><a href="#">→ Supplements</a></li>
+        <li><a href="#">→ Weight Loss</a></li>
+        <li><a href="#">→ Muscle Gain</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Newsletter</div>
+      <p style="font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:16px;">Get the best content weekly. No spam, ever.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="email" placeholder="Your email..." style="background:var(--surface); border:1px solid var(--border); color:var(--white); padding:10px 14px; border-radius:6px; font-family:var(--font-body); font-size:0.82rem; outline:none; transition:border-color 0.3s;" onfocus="this.style.borderColor='var(--neon)'" onblur="this.style.borderColor='var(--border)'">
+        <button style="background:var(--neon); color:#000; border:none; padding:10px; border-radius:6px; font-family:var(--font-body); font-size:0.75rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; transition:all 0.3s;" onmouseover="this.style.background='var(--neon2)'" onmouseout="this.style.background='var(--neon)'">Subscribe →</button>
+      </div>
+      <p style="font-size:0.68rem; color:var(--muted); margin-top:10px;">📍 Bahawalnagar, Punjab — Global Community</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Fitcheck Studio. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- FLOATING SUBSCRIBE -->
+<button class="float-subscribe" id="floatSub">⚡ Subscribe Free</button>
+ 
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) *.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      follower.style.width = '60px'; follower.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.width = '40px'; follower.style.height = '40px';
+    });
+  });
+ 
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+ 
+  // Progress bar
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  });
+ 
+  // Float subscribe
+  const floatSub = document.getElementById('floatSub');
+  window.addEventListener('scroll', () => {
+    floatSub.classList.toggle('visible', window.scrollY > 400);
+  });
+  floatSub.addEventListener('click', () => {
+    document.getElementById('newsletter').scrollIntoView({ behavior: 'smooth' });
+  });
+ 
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(el => observer.observe(el));
+ 
+  // Theme toggle
+  function toggleTheme() {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? '' : 'light';
+  }
+ 
+  // Search
+  function openSearch() {
+    document.getElementById('searchOverlay').classList.add('open');
+    setTimeout(() => document.getElementById('searchInput').focus(), 100);
+  }
+  function closeSearch() {
+    document.getElementById('searchOverlay').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSearch();
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+  });
+ 
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+ 
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
